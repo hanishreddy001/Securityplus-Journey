@@ -1,0 +1,151 @@
+# CIA Triad
+The 3 key Objectives of any cybersecurity program are:
+    1. Confidentiality: Access of information/data to authorized individuals only.
+                        Security controls implemented - Firewalls
+                                                        Access Control lists
+                                                        Encryption
+                        Example: Banking applications use encryptin to maintian confidentiality
+
+    2. Integrity : Data/information cannot be modified by unauthorized individuals.
+                        Security controls implemented - Hashing
+                                                        Integrity monitoring solutions
+                        Example: Software updates use hashing to verify integrity
+
+    3. Availability: Information/systems are ready to provide services when users request them.
+                        Security controls implemented - Fault tolerance
+                                                        Clustering
+                                                        Backups
+                        Example: Cloud providers use backups and clustering to ensure availability
+
+    Non-repudiation: A person cannot deny later doing an action.
+                        Security controls implemented - Digital Signature
+                                                        Certificates
+                                                        Audit logs
+
+# DAD Triad
+The 3 key threats to cybersecurity programs are:
+    1. Disclosure: Exposure of sensitive info to unauthorized individuals also called data loss.
+            Data Exfiltration is when the attackers gain access to sensitive info and remove it from the organization.
+
+    2. Alteration: It is unauthorized modification of information.
+
+    3. Denial: Disruption of authorized users access to information.
+
+# Risks
+
+    1. Financial: monetary damage
+    2. Reputatinal: negative publicity, loss of goodwill among stakeholders
+    3. Strategic: less effective in meeting major goals and objectives due to the breach
+            Example: a breach disrupting a new product launch 
+    4. Operational: inability to carry out day to day functions
+            Example: a DoS attack disrupting services
+    5. Compliance: when security breach causes organization failure to meet legal or regulatory requirements
+            Example: when attackers gain access to sensitive info in a breach of hospital IT it violates HIPAA compliance
+
+# Security Controls
+
+Control Objectives: The objectives that an organization wishes to achieve to meet its required level of protection.
+
+Security Controls: They are measures implememnted to fulfill the security objectives of organization
+
+Gap: case where the security controls dont meet the control objectives.
+
+## Categories:
+    1. Technical controls: they enforce CIA 
+                Example: Firewall rules
+                         Access control lists (ACLs)
+                         Intrusion prevention system (IPS)
+                         Encryption
+
+    2. Operational controls: day to day security activities that help organization to run securely
+                Example: User access reviews
+                         Log monitoring
+                         vulnerability management
+
+    3. Managerial controls: policies, procedures and planning that guide how an organization manages security risk
+                Example: Risk assessments
+                         Security planning
+                         Change management
+                         Project management
+    4. Physical Controls: implemented for physical security in the physical world
+                Example: fences
+                         perimeter lighting
+                         locks
+                         fire suppresssion systems
+                         burglar alarms
+
+## Types:
+    1. Preventive controls: stop a security issue before it occurs
+                Example: Firewalls
+                         Emcryption
+
+    2. Deterrent controls: to prevent an attackers attempt to violate security policies
+                Example: Guard dogs
+                         barbed wire fences
+
+    3. Detective controls: identify security events that already occurred 
+                Example: Intrusion detection systems
+
+    4. Corrective controls: remediate/repair security issues that occurred
+                Example: restoring backups after a ransomware attack
+
+    5. Compensating controls: mitigate the risk associated with exceptions made in a security policy
+                                                    OR
+                            an alternative security measure that reduces risk when preferred control cannot be implemented   
+                Example: isolating legacy server that cannot be patched
+                         using cctv instead of a guard
+                         using strong password when biometric auth is not available
+
+    6. Directive controls: inform employees and others what they should do to achieve security objectives 
+                Example: policies and procedures
+
+# Data protection
+
+    - Data at rest: stored data on hard drives, cloud etc
+        Threat: attackers gain access to devices to browse through data
+    - Data in transit: data in motion/transit over a network
+        Threat: data travelling on untrusted network is prone to eavesdropping
+    - Data in use: data actively in use by a computer
+        Threat: when attacker takes control of system he can read the contents stored in memory while processing
+
+Encryption: transforming data into unreadable format using mathematical algorithms
+
+## Data loss prevention (DLP) systems: 
+Enforce policies and procedures in organizations to prevent data loss and theft
+    
+    - Agent based DLP: uses software agents installed on systems to search for presence of sensitive info allowing security professionals to take action to secure it or remove it. Also monitor system configuration and user actions, blocking wrong actions.
+        Example: Organizations use it to block users from accessing media through USB devices to prevent data from going out of organization.
+
+    - Agentless DLP: devices that sit on network monitoring outbound network traffic for any unencrypted sensitive info transmission and then block it to prevent data loss.
+
+Mechanisms of action:
+    
+    - Pattern matching: Triggers on number that is formatted like a credit card, social security number etc and any data that contains words like "Top Secret" or "Confidential".
+    
+    - Watermarking: Systems or administrators apply electronic tags to sensitive docs so the DLP systems can monitor content with the tags.
+
+# Data Minimization
+Technique to reduce risk by reducing the amount of sensitive info.
+
+Deidentification process: Transforming data into different format removing the ability to link back to an individual reducing sensitivity when it cant be removed.
+
+Data obfuscation: Transforming data into a format where the original info cant be retrieved.
+    - Hashing: use a hash function to transform a value in dataset into hash value.
+            Threat: Rainbow table attack - attacker uses same hash function to compute hash value and check if those hash values exist in our dataset to trace back original data.
+            Advantage: not possible to directly get the original data from hashed value
+
+    - Tokenization: replaces sensitive value with a unique number using a lookup table.
+            Example: replacing an ID number with a random number and keep a lookup table to trace back the details
+            Threat: lookup table must be secure
+
+    - Masking: replacing some or all sensitive fields with blank characters.
+            Example: replace all the numbers except last 4 digits of credit card to make it unreadable.
+
+# Access Restrictions
+Security measures that limit the ability of individuals to access info
+    - Geographic restrictions: limiting access based on physical location of user or system
+    - Permission restrictions: limiting access based on users role or level of authorization
+
+Segmentation: place sensitive systems on seperate networks implementing strict restrictions on cross network communication.
+
+Isolation: Completely cuts a system off from access to or from outside networks. 
